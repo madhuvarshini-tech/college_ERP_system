@@ -1,0 +1,87 @@
+/* ==========================================================================
+   CampusCore ERP — Design Tokens
+   Palette: Crisp White / Light Slate Canvas + Deep Navy Sidebar + Royal Blue
+   ========================================================================== */
+
+:root {
+  /* Brand & Accent */
+  --navy-950: #091326;
+  --navy-900: #0f1f3d;
+  --navy-850: #14274b;
+  --navy-800: #1a3361;
+  --navy-700: #24437a;
+
+  --royal-700: #1d4ed8;
+  --royal-600: #2563eb;
+  --royal-500: #3b82f6;
+  --royal-100: #dbeafe;
+  --royal-50: #eff6ff;
+
+  /* Neutrals */
+  --bg-canvas: #f4f6fa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-hover: #f1f5f9;
+
+  --border-subtle: #e2e8f0;
+  --border-default: #cbd5e1;
+  --border-strong: #94a3b8;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  /* Semantic Status (WCAG AA contrast) */
+  --success-700: #047857;
+  --success-600: #059669;
+  --success-100: #d1fae5;
+  --success-50: #ecfdf5;
+
+  --warning-700: #b45309;
+  --warning-600: #d97706;
+  --warning-100: #fef3c7;
+  --warning-50: #fffbeb;
+
+  --danger-700: #b91c1c;
+  --danger-600: #dc2626;
+  --danger-100: #fee2e2;
+  --danger-50: #fef2f2;
+
+  --info-700: #1d4ed8;
+  --info-600: #2563eb;
+  --info-100: #dbeafe;
+  --info-50: #eff6ff;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Consistent Architectural Radius Scale */
+  --radius-sm: 4px;   /* badges, tags, chips */
+  --radius-md: 6px;   /* buttons, inputs, nav items */
+  --radius-lg: 8px;   /* cards, modals, panels */
+
+  /* Restrained Enterprise Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
+
+  /* Layout Dimensions */
+  --sidebar-width: 260px;
+  --sidebar-collapsed: 72px;
+  --topbar-height: 64px;
+
+  /* Transitions */
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --t-fast: 140ms var(--ease-standard);
+  --t-med: 220ms var(--ease-standard);
+
+  /* Z-index layers */
+  --z-sidebar: 40;
+  --z-topbar: 30;
+  --z-backdrop: 50;
+  --z-modal: 60;
+  --z-toast: 80;
+}

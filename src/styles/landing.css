@@ -1,0 +1,560 @@
+/* ==========================================================================
+   CampusCore / College ERP — Role Selection & Portal Login Pages
+   ========================================================================== */
+
+.portal-shell {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: clip;
+  background-color: #0a2b61;
+}
+
+@media (min-width: 901px) {
+  .portal-shell--home {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .portal-shell--home .portal-main {
+    padding: 8px 24px 10px;
+  }
+
+  .portal-shell--home .portal-hero {
+    margin-bottom: 10px;
+  }
+
+  .portal-shell--home .portal-hero-rule {
+    margin: 6px auto;
+  }
+
+  .portal-shell--home .portal-select-banner {
+    margin-bottom: 12px;
+  }
+
+  .portal-shell--home .role-card {
+    padding: 18px 22px 16px;
+  }
+
+  .portal-shell--home .role-card-desc {
+    margin-bottom: 16px;
+  }
+
+  .portal-shell--home .portal-footer {
+    height: 36px;
+  }
+}
+
+.portal-bg-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.portal-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.portal-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 30, 74, 0.56) 0%,
+    rgba(10, 38, 88, 0.28) 42%,
+    rgba(8, 24, 58, 0.14) 75%,
+    rgba(8, 22, 54, 0.34) 100%
+  );
+  pointer-events: none;
+}
+
+/* ---------------- Top Navbar ---------------- */
+.portal-header {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  height: 60px;
+  flex-shrink: 0;
+  background-color: #0a2b61;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  color: #ffffff;
+}
+
+.portal-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.portal-brand:hover {
+  color: #ffffff;
+}
+
+.portal-emblem {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  background-color: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.portal-brand-divider {
+  width: 1px;
+  height: 24px;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.portal-brand-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.portal-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.portal-nav-btn {
+  position: relative;
+  height: 60px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 14px;
+  border: none;
+  background: transparent;
+  color: #dbeafe;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: color var(--t-fast), background-color var(--t-fast);
+}
+
+.portal-nav-btn:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.portal-nav-btn.active {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.portal-nav-btn.active::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background-color: #3b82f6;
+}
+
+.portal-nav-sep {
+  width: 1px;
+  height: 16px;
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+/* ---------------- Main Hero + Role Cards ---------------- */
+.portal-main {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 24px 16px;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.portal-hero {
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.portal-hero-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(20px, 2.6vw, 34px);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(5, 15, 40, 0.5);
+}
+
+.portal-hero-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 8px auto 8px;
+  max-width: 560px;
+}
+
+.portal-hero-rule-line {
+  flex: 1;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.65);
+}
+
+.portal-hero-subtitle {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: clamp(16px, 2vw, 22px);
+  color: #f1f5f9;
+  text-shadow: 0 1px 8px rgba(5, 15, 40, 0.45);
+}
+
+.portal-hero-desc {
+  margin: 8px auto 0;
+  max-width: 600px;
+  font-size: 13.5px;
+  color: #e2e8f0;
+  text-shadow: 0 1px 6px rgba(5, 15, 40, 0.45);
+}
+
+.portal-select-banner {
+  width: 100%;
+  max-width: 1020px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.portal-select-line {
+  flex: 1;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+.portal-select-pill {
+  padding: 8px 30px;
+  border-radius: 999px;
+  background-color: rgba(11, 39, 88, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  color: #ffffff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(5, 15, 40, 0.25);
+}
+
+/* ---------------- Three Role Cards ---------------- */
+.role-cards-grid {
+  width: 100%;
+  max-width: 1020px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.role-card {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  border-radius: 14px;
+  padding: 20px 22px 18px;
+  box-shadow: 0 14px 32px rgba(7, 19, 46, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: box-shadow 180ms var(--ease-standard), background-color 180ms var(--ease-standard);
+}
+
+.role-card:hover {
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 20px 42px rgba(7, 19, 46, 0.34);
+}
+
+.role-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.role-card-icon.student {
+  color: #1348b8;
+}
+
+.role-card-icon.faculty {
+  color: #102a5c;
+}
+
+.role-card-icon.admin {
+  color: #0d7a72;
+}
+
+.role-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #0f2552;
+  margin-bottom: 8px;
+}
+
+.role-card-desc {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #475569;
+  margin-bottom: 22px;
+  flex: 1;
+}
+
+.role-card-btn {
+  width: 100%;
+  height: 42px;
+  border: none;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: filter var(--t-fast), transform var(--t-fast);
+}
+
+.role-card-btn:hover {
+  filter: brightness(1.08);
+}
+
+.role-card-btn:active {
+  transform: scale(0.985);
+}
+
+.role-card-btn.student {
+  background-color: #1352c4;
+}
+
+.role-card-btn.faculty {
+  background-color: #1a73e8;
+}
+
+.role-card-btn.admin {
+  background-color: #0d7a72;
+}
+
+/* ---------------- Footer ---------------- */
+.portal-footer {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 42px;
+  flex-shrink: 0;
+  background-color: #0a2b61;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e2e8f0;
+  font-size: 13px;
+  padding: 0 16px;
+}
+
+/* ---------------- Role Login Card ---------------- */
+.role-login-wrap {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.role-login-card {
+  width: 100%;
+  max-width: 450px;
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 30px 30px 26px;
+  box-shadow: 0 20px 46px rgba(7, 19, 46, 0.34);
+  border-top: 4px solid #1352c4;
+  animation: modalIn 220ms var(--ease-standard) both;
+}
+
+.role-login-card.faculty {
+  border-top-color: #1a73e8;
+}
+
+.role-login-card.admin {
+  border-top-color: #0d7a72;
+}
+
+.role-login-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.role-login-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.role-login-badge.student {
+  background-color: #e8f0fe;
+  color: #1352c4;
+}
+
+.role-login-badge.faculty {
+  background-color: #e6f2ff;
+  color: #1a73e8;
+}
+
+.role-login-badge.admin {
+  background-color: #e6f7f5;
+  color: #0d7a72;
+}
+
+.role-login-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.role-login-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.role-demo-box {
+  margin-top: 20px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  border: 1px dashed #cbd5e1;
+}
+
+.role-demo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.role-demo-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #475569;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 900px) {
+  .role-cards-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+
+  .portal-header {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .portal-nav-label {
+    display: none;
+  }
+
+  .portal-nav-btn {
+    padding: 8px 10px;
+    white-space: nowrap;
+  }
+
+  .portal-nav-btn.active::after {
+    left: 6px;
+    right: 6px;
+  }
+
+  .portal-main {
+    padding: 28px 16px 36px;
+  }
+
+  .portal-select-banner {
+    gap: 10px;
+  }
+
+  .portal-select-pill {
+    font-size: 12px;
+    padding: 6px 14px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .role-login-card {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  .portal-brand {
+    gap: 8px;
+  }
+
+  .portal-brand-title {
+    font-size: 14px;
+    letter-spacing: 0.04em;
+  }
+
+  .portal-nav {
+    gap: 2px;
+  }
+
+  .portal-nav-btn {
+    padding: 6px 8px;
+    font-size: 12px;
+    gap: 5px;
+  }
+}
